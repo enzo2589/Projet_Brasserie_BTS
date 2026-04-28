@@ -1,0 +1,18 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS beer_type (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  libelle TEXT NOT NULL,
+  description TEXT
+);
+CREATE TABLE IF NOT EXISTS beer_format (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  libelle TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS beer_stock (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  idFormat INTEGER NOT NULL,
+  idType INTEGER NOT NULL,
+  quantite INTEGER,
+  FOREIGN KEY (idFormat) REFERENCES beer_format (id),
+  FOREIGN KEY (idType) REFERENCES beer_type (id)
+);
